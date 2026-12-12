@@ -4,6 +4,8 @@ package tris;
 
 import griglia.Griglia;
 
+import java.util.ArrayList;
+import java.util.List;
 /**
  * Una partita di Ultimate Tris: nove tris piccoli dentro un tris grande, 3 × 3.
  * Una casella si indica con quattro numeri da 0 a 2: rigaGrande e colonnaGrande dicono il tris
@@ -28,6 +30,7 @@ public class UltimateTris {
     private int rigaMandato = -1;      // il tris piccolo dove si è mandati; -1: dove si vuole
     private int colonnaMandato = -1;
     // scrivete qui il campo per gli spettatori
+    private final List<Spettatore> spettatori = new ArrayList<>();
 
     /** Una partita nuova: tutte le caselle vuote, tocca a X, si gioca dove si vuole, nessuno spettatore. */
     public UltimateTris() {
@@ -43,7 +46,11 @@ public class UltimateTris {
      * Aggiunto due volte, è avvisato due volte. Se spettatore è null lancia IllegalArgumentException.
      */
     public void aggiungiSpettatore(Spettatore spettatore) {
-        // scrivete qui
+        //scrivete qui
+        if(spettatore == null){
+            throw new IllegalArgumentException("Lo spettatore è null");
+        }
+        spettatori.add(spettatore);
     }
 
     /** Chi deve giocare adesso: X o O. */
@@ -113,6 +120,11 @@ public class UltimateTris {
         colonnaMandato = colonna;
         turno = turno.altro();
         // scrivete qui l'avviso agli spettatori
+        Mossa mossa = new Mossa(rigaGrande, colonnaGrande, riga, colonna);
+        Segno segno = turno.altro();
+        for(Spettatore s : spettatori){
+            s.mossaFatta(mossa, segno);
+        }
     }
 
     /** Vero se nel tris piccolo si può ancora giocare: non vinto e non pieno. */
